@@ -1,0 +1,46 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);  
+
+const int trigPin = 9;
+const int echoPin = 10;
+
+long duration;
+int distance;
+
+void setup() {
+  lcd.init();        
+  lcd.backlight();   
+  
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  lcd.setCursor(0,0);
+  lcd.print("System Ready");
+}
+
+void loop() {
+  // Phát xung TRIG
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Nhận tín hiệu ECHO
+  duration = pulseIn(echoPin, HIGH);
+
+  // Tính khoảng cách
+  distance = duration * 0.034 / 2;
+
+  // Nếu có vật (distance < 200cm)
+  if (distance > 0 && distance < 200) {
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("Hello");
+  }
+  
+  delay(300);
+}
